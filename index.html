@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AirportWatch · GalaxFit3 Monitor</title>
+
+    <!-- ✨ Theme flash prevention — CSS yuklanishidan OLDIN ishlaydi
+         localStorage key: 'aw_theme'  (AppContext.tsx bilan mos)
+         Default: dark mode -->
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem('aw_theme') || 'dark';
+          var html = document.documentElement;
+          if (theme === 'light') {
+            html.classList.add('light');
+            html.classList.remove('dark');
+            html.style.backgroundColor = '#f0f4ff'; /* light bg */
+          } else {
+            html.classList.add('dark');
+            html.classList.remove('light');
+            html.style.backgroundColor = '#020817'; /* dark bg */
+          }
+        } catch (e) {
+          /* localStorage blok bo'lsa fallback — dark */
+          document.documentElement.classList.add('dark');
+          document.documentElement.style.backgroundColor = '#020817';
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
