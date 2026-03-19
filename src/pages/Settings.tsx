@@ -72,7 +72,7 @@ export function Settings() {
           <SettingsIcon size={18} className="text-slate-400" />
           <h1 className="text-xl font-bold" style={{ color: 'var(--text-primary)' }}>{t('settingsTitle')}</h1>
         </div>
-        <p className="text-xs" style={{ color: 'var(--text-muted)' }}>{t('settingsDesc')}</p>
+        <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>{t('settingsDesc')}</p>
       </motion.div>
 
       {SECTIONS.map((section, si) => (
@@ -92,7 +92,7 @@ export function Settings() {
                 <div key={item.key} className="flex items-center justify-between px-4 py-3.5">
                   <div>
                     <div className="text-sm" style={{ color: 'var(--text-primary)' }}>{t(item.labelKey)}</div>
-                    <div className="text-xs mt-0.5" style={{ color: 'var(--text-muted)' }}>{t(item.descKey)}</div>
+                    <div className="text-xs mt-0.5" style={{ color: 'var(--text-secondary)' }}>{t(item.descKey)}</div>
                   </div>
                   <Toggle
                     on={settings[item.key as keyof typeof settings] as boolean}

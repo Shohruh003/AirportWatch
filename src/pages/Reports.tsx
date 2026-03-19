@@ -25,7 +25,7 @@ export function Reports() {
         <h1 className="text-xl font-bold mb-0.5" style={{ color: 'var(--text-primary)' }}>
           {t('reportsTitle')}
         </h1>
-        <p className="text-xs" style={{ color: 'var(--text-muted)' }}>{t('reportsDesc')}</p>
+        <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>{t('reportsDesc')}</p>
       </motion.div>
 
       {/* Quick stats */}
@@ -41,7 +41,7 @@ export function Reports() {
                 <stat.icon size={18} className={stat.color} />
                 <div>
                   <div className="text-2xl font-black" style={{ color: 'var(--text-primary)' }}>{stat.value}</div>
-                  <div className="text-xs" style={{ color: 'var(--text-muted)' }}>{stat.label}</div>
+                  <div className="text-xs" style={{ color: 'var(--text-secondary)' }}>{stat.label}</div>
                 </div>
               </div>
             </Card>
@@ -65,12 +65,12 @@ export function Reports() {
                     <span className="text-2xl">{report.icon}</span>
                     <div>
                       <div className="text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>{getTitle(report)}</div>
-                      <div className="text-xs mt-0.5" style={{ color: 'var(--text-muted)' }}>{report.date}</div>
+                      <div className="text-xs mt-0.5" style={{ color: 'var(--text-secondary)' }}>{report.date}</div>
                       <div className="flex items-center gap-2 mt-2">
                         <span className="text-[10px] bg-indigo-500/20 text-indigo-400 border border-indigo-500/20 rounded px-1.5 py-0.5 font-bold">
                           {report.type}
                         </span>
-                        <span className="text-[10px]" style={{ color: 'var(--text-muted)' }}>{report.size}</span>
+                        <span className="text-[10px]" style={{ color: 'var(--text-secondary)' }}>{report.size}</span>
                       </div>
                     </div>
                   </div>

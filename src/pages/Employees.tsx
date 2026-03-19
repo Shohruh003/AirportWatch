@@ -19,7 +19,7 @@ export function Employees({ employees, onAlertToast }: EmployeesProps) {
     <div className="p-5 space-y-5">
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
         <h1 className="text-xl font-bold mb-0.5" style={{ color: 'var(--text-primary)' }}>{t('allEmployees')}</h1>
-        <p className="text-xs" style={{ color: 'var(--text-muted)' }}>{employees.length} {t('registeredWearers')}</p>
+        <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>{employees.length} {t('registeredWearers')}</p>
       </motion.div>
 
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>

@@ -43,7 +43,7 @@ export function Dashboard({ employees, onAlertToast }: DashboardProps) {
           <h1 className="text-xl font-bold" style={{ color: 'var(--text-primary)' }}>
             {t('operationsDashboard')}
           </h1>
-          <p className="text-xs mt-0.5" style={{ color: 'var(--text-muted)' }}>
+          <p className="text-xs mt-0.5" style={{ color: 'var(--text-secondary)' }}>
             {t('realTimeMonitoring')} · {new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
           </p>
         </div>

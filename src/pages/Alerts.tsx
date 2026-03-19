@@ -77,7 +77,7 @@ export function Alerts() {
                 <span className="px-2 py-0.5 bg-red-500 text-white text-xs font-bold rounded-full">{activeCount}</span>
               )}
             </div>
-            <p className="text-xs" style={{ color: 'var(--text-muted)' }}>{t('alertsDesc')}</p>
+            <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>{t('alertsDesc')}</p>
           </div>
           {activeCount > 0 && (
             <Button variant="secondary" size="sm" onClick={resolveAll}>

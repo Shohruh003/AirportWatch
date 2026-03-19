@@ -29,7 +29,7 @@ export function Departments({ employees }: DepartmentsProps) {
         <h1 className="text-xl font-bold mb-0.5" style={{ color: 'var(--text-primary)' }}>
           {t('departmentsTitle')}
         </h1>
-        <p className="text-xs" style={{ color: 'var(--text-muted)' }}>{t('departmentsDesc')}</p>
+        <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>{t('departmentsDesc')}</p>
       </motion.div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
@@ -58,7 +58,7 @@ export function Departments({ employees }: DepartmentsProps) {
                       {deptNames[dept.department] ?? dept.department}
                     </h3>
                   </div>
-                  <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
+                  <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
                     {dept.employeeCount} {t('employees')}
                   </p>
                 </div>
@@ -75,7 +75,7 @@ export function Departments({ employees }: DepartmentsProps) {
               {/* Health score */}
               <div className="mb-4">
                 <div className="flex items-center justify-between text-xs mb-1.5">
-                  <span style={{ color: 'var(--text-muted)' }}>{t('healthScore')}</span>
+                  <span style={{ color: 'var(--text-secondary)' }}>{t('healthScore')}</span>
                   <span className="font-bold" style={{ color }}>{dept.healthScore}/100</span>
                 </div>
                 <div className="h-2 bg-white/8 rounded-full overflow-hidden">
@@ -91,17 +91,17 @@ export function Departments({ employees }: DepartmentsProps) {
                 <div className="bg-white/4 rounded-lg p-2.5 text-center">
                   <Heart size={12} className="mx-auto mb-1" style={{ color }} />
                   <div className="text-sm font-bold" style={{ color: 'var(--text-primary)' }}>{dept.avgHR}</div>
-                  <div className="text-[10px]" style={{ color: 'var(--text-muted)' }}>{t('avgBpm')}</div>
+                  <div className="text-[10px]" style={{ color: 'var(--text-secondary)' }}>{t('avgBpm')}</div>
                 </div>
                 <div className="bg-white/4 rounded-lg p-2.5 text-center">
-                  <div className="text-[10px] mb-1" style={{ color: 'var(--text-muted)' }}>SpO₂</div>
+                  <div className="text-[10px] mb-1" style={{ color: 'var(--text-secondary)' }}>SpO₂</div>
                   <div className="text-sm font-bold" style={{ color: 'var(--text-primary)' }}>{dept.avgSpo2}%</div>
-                  <div className="text-[10px]" style={{ color: 'var(--text-muted)' }}>{t('average')}</div>
+                  <div className="text-[10px]" style={{ color: 'var(--text-secondary)' }}>{t('average')}</div>
                 </div>
                 <div className="bg-white/4 rounded-lg p-2.5 text-center">
-                  <Users size={12} className="mx-auto mb-1" style={{ color: 'var(--text-muted)' }} />
+                  <Users size={12} className="mx-auto mb-1" style={{ color: 'var(--text-secondary)' }} />
                   <div className="text-sm font-bold" style={{ color: 'var(--text-primary)' }}>{dept.employeeCount}</div>
-                  <div className="text-[10px]" style={{ color: 'var(--text-muted)' }}>{t('staff')}</div>
+                  <div className="text-[10px]" style={{ color: 'var(--text-secondary)' }}>{t('staff')}</div>
                 </div>
               </div>
             </motion.div>

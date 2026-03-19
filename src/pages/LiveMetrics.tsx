@@ -25,7 +25,7 @@ export function LiveMetrics({ employees }: LiveMetricsProps) {
             <span className="text-xs text-emerald-400 font-semibold uppercase tracking-widest">{t('live')}</span>
           </div>
         </div>
-        <p className="text-xs" style={{ color: 'var(--text-muted)' }}>{t('liveMetricsDesc')}</p>
+        <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>{t('liveMetricsDesc')}</p>
       </motion.div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
@@ -52,7 +52,7 @@ export function LiveMetrics({ employees }: LiveMetricsProps) {
         {/* ✨ Individual HR mini-cards */}
         <div className="lg:col-span-2">
           <div className="glass rounded-xl p-5">
-            <h3 className="text-sm font-semibold uppercase tracking-wider mb-4" style={{ color: 'var(--text-muted)' }}>
+            <h3 className="text-sm font-semibold uppercase tracking-wider mb-4" style={{ color: 'var(--text-secondary)' }}>
               {t('currentReadings')}
             </h3>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">

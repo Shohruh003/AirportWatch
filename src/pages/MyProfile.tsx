@@ -41,13 +41,14 @@ function MetricCard({ icon: Icon, label, value, unit, color }: {
   label: string; value: string | number; unit?: string; color: string
 }) {
   return (
-    <div className="rounded-2xl p-4 flex flex-col gap-2" style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)' }}>
+    <div className="rounded-2xl p-4 flex flex-col gap-2"
+      style={{ background: 'var(--bg-surface)', border: '1px solid var(--border-md)' }}>
       <Icon size={18} className={color} />
       <div>
-        <div className="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-1">{label}</div>
-        <div className="text-2xl font-black text-white leading-none">
+        <div className="text-[10px] font-bold uppercase tracking-widest mb-1" style={{ color: 'var(--text-secondary)' }}>{label}</div>
+        <div className="text-2xl font-black leading-none" style={{ color: 'var(--text-primary)' }}>
           {value}
-          {unit && <span className="text-sm font-normal text-slate-400 ml-1">{unit}</span>}
+          {unit && <span className="text-sm font-normal ml-1" style={{ color: 'var(--text-secondary)' }}>{unit}</span>}
         </div>
       </div>
     </div>
@@ -117,7 +118,7 @@ export function MyProfile() {
         {/* ECG canvas - full remaining width, theme-aware color */}
         <div className="flex-1 h-full overflow-hidden">
           <EcgCanvas
-            hr={ADMIN.hr}
+            bpm={ADMIN.hr}
             status="normal"
             height={110}
             width={1800}
@@ -143,54 +144,55 @@ export function MyProfile() {
       </motion.div>
 
       {/* ── ROW 4: Charts ── */}
-      <div className="flex-1 min-h-0 grid gap-4" style={{ gridTemplateColumns: '1fr 280px' }}>
+      <div className="flex-1 grid gap-4" style={{ gridTemplateColumns: '1fr 280px', minHeight: 260 }}>
 
         {/* 24h HR chart */}
         <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.14 }}
           className="rounded-2xl p-4 flex flex-col min-h-0"
-          style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)' }}>
+          style={{ background: 'var(--bg-surface)', border: '1px solid var(--border-md)' }}>
           <div className="flex items-center gap-2 mb-3 flex-shrink-0">
             <Activity size={14} className="text-indigo-400" />
             <span className="text-xs font-bold uppercase tracking-widest text-slate-300">{t('heartRate24h')}</span>
           </div>
-          <div className="flex-1 min-h-0">
-            <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={hrData} margin={{ top: 4, right: 4, left: -24, bottom: 0 }}>
-                <defs>
-                  <linearGradient id="hrLine" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stopColor="#6366f1" />
-                    <stop offset="100%" stopColor="#8b5cf6" />
-                  </linearGradient>
-                </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.04)" />
-                <XAxis dataKey="time" tick={{ fill: '#475569', fontSize: 9 }} tickLine={false} interval={3} />
-                <YAxis domain={[48, 114]} tick={{ fill: '#475569', fontSize: 9 }} tickLine={false} />
-                <Tooltip content={<GlassTip />} />
-                <Line type="monotone" dataKey="hr" stroke="url(#hrLine)" strokeWidth={2.5} dot={false} />
-              </LineChart>
-            </ResponsiveContainer>
+          {/* absolute wrapper — recharts tavsiya qilgan pattern */}
+          <div style={{ position: 'relative', flex: 1, minHeight: 0 }}>
+            <div style={{ position: 'absolute', inset: 0 }}>
+              <ResponsiveContainer width="100%" height="100%">
+                <LineChart data={hrData} margin={{ top: 4, right: 4, left: -24, bottom: 0 }}>
+                  <defs>
+                    <linearGradient id="hrLine" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stopColor="#6366f1" />
+                      <stop offset="100%" stopColor="#8b5cf6" />
+                    </linearGradient>
+                  </defs>
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.04)" />
+                  <XAxis dataKey="time" tick={{ fill: '#94a3b8', fontSize: 9 }} tickLine={false} interval={3} />
+                  <YAxis domain={[48, 114]} tick={{ fill: '#94a3b8', fontSize: 9 }} tickLine={false} />
+                  <Tooltip content={<GlassTip />} />
+                  <Line type="monotone" dataKey="hr" stroke="url(#hrLine)" strokeWidth={2.5} dot={false} />
+                </LineChart>
+              </ResponsiveContainer>
+            </div>
           </div>
         </motion.div>
 
         {/* Right column: Stress + Sleep */}
         <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.17 }}
-          className="flex flex-col gap-3 min-h-0">
+          className="flex flex-col gap-3">
 
           {/* Stress gauge */}
           <div className="rounded-2xl p-4 flex flex-col items-center flex-shrink-0"
-            style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)' }}>
+            style={{ background: 'var(--bg-surface)', border: '1px solid var(--border-md)' }}>
             <div className="flex items-center gap-2 w-full mb-2">
               <Zap size={13} className="text-amber-400" />
-              <span className="text-xs font-bold uppercase tracking-widest text-slate-300">{t('stressLevel')}</span>
+              <span className="text-xs font-bold uppercase tracking-widest" style={{ color: 'var(--text-secondary)' }}>{t('stressLevel')}</span>
             </div>
-            <div className="relative w-24 h-24">
-              <ResponsiveContainer width="100%" height="100%">
-                <RadialBarChart innerRadius="65%" outerRadius="100%"
-                  data={[{ value: stressScore, fill: stressColor }]}
-                  startAngle={90} endAngle={-270}>
-                  <RadialBar dataKey="value" cornerRadius={6} background={{ fill: 'rgba(255,255,255,0.06)' }} />
-                </RadialBarChart>
-              </ResponsiveContainer>
+            <div className="relative" style={{ width: 96, height: 96 }}>
+              <RadialBarChart width={96} height={96} innerRadius="65%" outerRadius="100%"
+                data={[{ value: stressScore, fill: stressColor }]}
+                startAngle={90} endAngle={-270}>
+                <RadialBar dataKey="value" cornerRadius={6} background={{ fill: 'rgba(255,255,255,0.06)' }} />
+              </RadialBarChart>
               <div className="absolute inset-0 flex flex-col items-center justify-center">
                 <span className="text-2xl font-black" style={{ color: stressColor }}>{stressScore}</span>
                 <span className="text-[10px] text-slate-500">/100</span>
@@ -201,19 +203,19 @@ export function MyProfile() {
 
           {/* Sleep quality */}
           <div className="rounded-2xl p-4 flex-1 flex flex-col min-h-0"
-            style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)' }}>
+            style={{ background: 'var(--bg-surface)', border: '1px solid var(--border-md)' }}>
             <div className="flex items-center gap-2 mb-3 flex-shrink-0">
               <Moon size={13} className="text-indigo-400" />
-              <span className="text-xs font-bold uppercase tracking-widest text-slate-300">{t('sleepQuality')}</span>
+              <span className="text-xs font-bold uppercase tracking-widest" style={{ color: 'var(--text-secondary)' }}>{t('sleepQuality')}</span>
             </div>
             <div className="flex-1 flex flex-col justify-between">
               {SLEEP_DATA.map((s) => (
                 <div key={String(s.key)} className="flex items-center gap-2">
-                  <span className="text-xs text-slate-300 w-20 flex-shrink-0">{t(s.key)}</span>
-                  <div className="flex-1 h-1.5 rounded-full bg-white/8 overflow-hidden">
+                  <span className="text-xs w-20 flex-shrink-0" style={{ color: 'var(--text-secondary)' }}>{t(s.key)}</span>
+                  <div className="flex-1 h-1.5 rounded-full overflow-hidden" style={{ background: 'var(--border-md)' }}>
                     <div className="h-full rounded-full" style={{ width: `${s.value}%`, background: s.color }} />
                   </div>
-                  <span className="text-xs font-bold text-slate-200 w-8 text-right flex-shrink-0">{s.value}%</span>
+                  <span className="text-xs font-bold w-8 text-right flex-shrink-0" style={{ color: 'var(--text-primary)' }}>{s.value}%</span>
                 </div>
               ))}
             </div>

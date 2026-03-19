@@ -136,7 +136,7 @@ export function Sidebar({ activePage, onNavigate, alertCount, collapsed, onToggl
         <button
           onClick={onToggleCollapse}
           className="w-full flex items-center justify-center gap-2 py-2 rounded-xl text-xs font-medium transition-all duration-200 cursor-pointer hover:bg-white/8"
-          style={{ color: 'var(--text-muted)' }}
+          style={{ color: 'var(--text-secondary)' }}
           title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
         >
           {collapsed
