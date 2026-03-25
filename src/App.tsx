@@ -124,51 +124,62 @@ function AppInner() {
       />
 
       {/* ✨ Main layout */}
-      <div className="flex h-screen overflow-hidden relative z-10">
-        <Sidebar
-          activePage={page}
-          onNavigate={setPage}
-          alertCount={alertCount}
-          collapsed={sidebarCollapsed}
-          onToggleCollapse={() => setSidebarCollapsed((v) => !v)}
-        />
-
-        <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
-          <Topbar
-            onSimulate={handleSimulate}
-            onSyncAll={handleSyncAll}
-            onEmergency={handleEmergency}
-            onExport={handleExport}
+      {page === 'my-profile' ? (
+        /* ── Full-screen profile (no sidebar/topbar/footer) ── */
+        <div className="h-screen overflow-hidden relative z-10">
+          <AnimatePresence mode="wait">
+            <motion.div key="my-profile" className="h-full"
+              initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}>
+              <MyProfile />
+            </motion.div>
+          </AnimatePresence>
+        </div>
+      ) : (
+        <div className="flex h-screen overflow-hidden relative z-10">
+          <Sidebar
+            activePage={page}
+            onNavigate={setPage}
             alertCount={alertCount}
-            syncing={syncing}
+            collapsed={sidebarCollapsed}
+            onToggleCollapse={() => setSidebarCollapsed((v) => !v)}
           />
 
-          {/* ✨ Page with smooth transitions */}
-          <main className={`flex-1 ${page === 'my-profile' ? 'overflow-hidden' : 'overflow-y-auto'}`}>
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={page}
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.22, ease: 'easeOut' }}
-                className={page === 'my-profile' ? 'h-full' : 'min-h-full'}
-              >
-                {renderPage()}
-              </motion.div>
-            </AnimatePresence>
-          </main>
+          <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
+            <Topbar
+              onSimulate={handleSimulate}
+              onSyncAll={handleSyncAll}
+              onEmergency={handleEmergency}
+              onExport={handleExport}
+              alertCount={alertCount}
+              syncing={syncing}
+            />
 
-          {/* ✨ Footer */}
-          <footer
-            className="border-t px-5 py-2 flex items-center justify-between text-[11px] flex-shrink-0"
-            style={{ borderColor: 'var(--border-color)', color: 'var(--text-muted)' }}
-          >
-            <span>{t('mockMode')}</span>
-            <span>{t('copyright')}</span>
-          </footer>
+            <main className="flex-1 overflow-y-auto">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={page}
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.22, ease: 'easeOut' }}
+                  className="min-h-full"
+                >
+                  {renderPage()}
+                </motion.div>
+              </AnimatePresence>
+            </main>
+
+            <footer
+              className="border-t px-5 py-2 flex items-center justify-between text-[11px] flex-shrink-0"
+              style={{ borderColor: 'var(--border-color)', color: 'var(--text-muted)' }}
+            >
+              <span>{t('mockMode')}</span>
+              <span>{t('copyright')}</span>
+            </footer>
+          </div>
         </div>
-      </div>
+      )}
     </>
   )
 }
