@@ -535,7 +535,7 @@ export const translations = {
     myProfile: "My Profile",
     myProfileDesc: "Personal health monitor • GalaxFit3",
     liveVitals: "Live Vitals",
-    todayActivity: "Today's Activity",
+    todayActivity: "Today's Activity",  
     sleepAnalysis: "Sleep Analysis",
     weeklySteps: "Weekly Steps",
     hrMonitor24h: "24h Heart Rate",
